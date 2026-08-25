@@ -12,18 +12,21 @@ pipeline {
         }
 
         stage('Build') {
-            steps {
-                echo 'Building project'
-                bat 'cd 1234 && mvn clean compile'
-            }
+    steps {
+        echo 'Building project'
+        dir('1234') {
+            bat 'mvn clean compile'
         }
-
+    }
+}
         stage('Run Selenium Tests') {
-            steps {
-                echo 'Running Selenium tests'
-                bat 'cd 1234 && mvn test'
-            }
+    steps {
+        echo 'Running Selenium Tests'
+        dir('1234') {
+            bat 'mvn test'
         }
+    }
+}
 
     }
 
